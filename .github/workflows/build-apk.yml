@@ -33,6 +33,11 @@ jobs:
             fi
           fi
 
+      - name: Apply fix-ups to the uploaded project
+        shell: bash
+        run: |
+          grep -rl "format12Hr" "$PROJECT_DIR/app/src/main/res" | xargs -r sed -i 's/format12Hr/format12Hour/g; s/format24Hr/format24Hour/g' || true
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
